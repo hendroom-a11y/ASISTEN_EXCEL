@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp 
+  xmlns="http://schemas.microsoft.com/office/appscheme/manifest/1.1" 
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" 
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" 
+  xsi:type="TaskPaneApp">
+  
+  <Id>b4e28407-fc06-4b82-96ee-7c87cb72179a</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Gemini CLI</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="AI Assistant (Ollama Cloud)"/>
+  <Description DefaultValue="Asisten AI Cerdas untuk Excel bertenaga Ollama Cloud (gemma4-cloud). Bisa chat, membuat rumus, dan menganalisis tabel."/>
+  
+  <IconUrl DefaultValue="https://YOUR-HOSTING-URL.com/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://YOUR-HOSTING-URL.com/assets/icon-80.png"/>
+  
+  <SupportUrl DefaultValue="https://YOUR-HOSTING-URL.com/support"/>
+  
+  <AppDomains>
+    <AppDomain>https://YOUR-HOSTING-URL.com</AppDomain>
+    <AppDomain>https://ollama.com</AppDomain>
+  </AppDomains>
+  
+  <Hosts>
+    <Host Name="Workbook"/>
+  </Hosts>
+  
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://YOUR-HOSTING-URL.com/taskpane.html"/>
+  </DefaultSettings>
+  
+  <Permissions>ReadWriteDocument</Permissions>
+  
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+          <!-- PrimaryCommandSurface is the Excel Ribbon -->
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <!-- We insert into the standard Home Tab (TabHome) -->
+            <OfficeTab id="TabHome">
+              <!-- Custom group for AI Tools -->
+              <Group id="Group.ExcelAIAssistant">
+                <Label resid="GroupLabel"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.32x32"/>
+                  <bt:Image size="32" resid="Icon.32x32"/>
+                  <bt:Image size="80" resid="Icon.80x80"/>
+                </Icon>
+                <!-- Custom Button to Show the Taskpane -->
+                <Control xsi:type="Button" id="Button.ShowAIAssistant">
+                  <Label resid="ButtonLabel"/>
+                  <Supertip>
+                    <Title resid="ButtonLabel"/>
+                    <Description resid="ButtonTooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.32x32"/>
+                    <bt:Image size="32" resid="Icon.32x32"/>
+                    <bt:Image size="80" resid="Icon.80x80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>AIAssistantTaskpane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.32x32" DefaultValue="https://YOUR-HOSTING-URL.com/assets/icon-32.png"/>
+        <bt:Image id="Icon.80x80" DefaultValue="https://YOUR-HOSTING-URL.com/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://YOUR-HOSTING-URL.com/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GroupLabel" DefaultValue="Asisten AI"/>
+        <bt:String id="ButtonLabel" DefaultValue="Tanya AI"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="ButtonTooltip" DefaultValue="Buka panel Asisten AI (Ollama Cloud) untuk menganalisis data dan membuat rumus."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

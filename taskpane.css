@@ -1,0 +1,726 @@
+/* General Styles & Variables */
+:root {
+    --excel-green: #107C41;
+    --excel-green-hover: #0d6334;
+    --excel-green-light: #e1f2e9;
+    --text-primary: #323130;
+    --text-secondary: #605e5c;
+    --bg-main: #f3f2f1;
+    --bg-card: #ffffff;
+    --border-color: #edebe9;
+    --border-focus: #107C41;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --border-radius: 6px;
+    --border-radius-lg: 10px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+body, html {
+    height: 100%;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+/* App Container */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Header */
+.header {
+    background-color: var(--bg-card);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    z-index: 10;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.header-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.connection-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    background-color: #f3f2f1;
+    padding: 4px 8px;
+    border-radius: 12px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.badge-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #107C41;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.badge-dot.disconnected {
+    background-color: #a80000;
+}
+
+.badge-dot.connecting {
+    background-color: #ffaa44;
+    animation: blink 1s infinite alternate;
+}
+
+@keyframes blink {
+    0% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+    display: flex;
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 8px;
+}
+
+.tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 12px 4px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.tab-btn svg {
+    stroke: var(--text-secondary);
+    transition: stroke 0.2s ease;
+}
+
+.tab-btn:hover {
+    color: var(--excel-green);
+}
+
+.tab-btn:hover svg {
+    stroke: var(--excel-green);
+}
+
+.tab-btn.active {
+    color: var(--excel-green);
+    border-bottom-color: var(--excel-green);
+    font-weight: 600;
+}
+
+.tab-btn.active svg {
+    stroke: var(--excel-green);
+}
+
+/* Content Area */
+.content-area {
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+}
+
+.tab-content {
+    display: none;
+    height: 100%;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Description text */
+.section-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    line-height: 1.4;
+}
+
+/* TAB: CHAT CSS */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--bg-main);
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message {
+    padding: 10px 14px;
+    border-radius: var(--border-radius-lg);
+    font-size: 12px;
+    line-height: 1.5;
+    max-width: 85%;
+    word-wrap: break-word;
+    box-shadow: var(--shadow-sm);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.system-message {
+    align-self: center;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    text-align: left;
+    max-width: 95%;
+    border-radius: var(--border-radius);
+}
+
+.user-message {
+    align-self: flex-end;
+    background-color: var(--excel-green);
+    color: white;
+    border-bottom-right-radius: 2px;
+}
+
+.ai-message {
+    align-self: flex-start;
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-bottom-left-radius: 2px;
+}
+
+.ai-message pre, .ai-message code {
+    background-color: #f3f2f1;
+    padding: 4px 6px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    white-space: pre-wrap;
+    word-break: break-all;
+    margin: 4px 0;
+    display: inline-block;
+}
+
+.ai-message pre {
+    display: block;
+    padding: 8px;
+    margin: 8px 0;
+}
+
+.error-message {
+    align-self: center;
+    background-color: #fde7e9;
+    color: #a80000;
+    border: 1px solid #fbc2c4;
+    border-radius: var(--border-radius);
+    text-align: center;
+    font-weight: 500;
+}
+
+/* Loading Indicator */
+.loading-message {
+    align-self: flex-start;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 12px 16px;
+    border-radius: var(--border-radius-lg);
+    border-bottom-left-radius: 2px;
+    width: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.loading-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--excel-green);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.loading-dot:nth-child(1) { animation-delay: -0.32s; }
+.loading-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+/* Quick Actions */
+.quick-actions {
+    display: flex;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    overflow-x: auto;
+}
+
+.action-chip {
+    background-color: var(--excel-green-light);
+    color: var(--excel-green);
+    border: 1px solid transparent;
+    padding: 6px 10px;
+    border-radius: 14px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s ease;
+}
+
+.action-chip:hover {
+    background-color: var(--excel-green);
+    color: white;
+}
+
+.action-chip.secondary {
+    background-color: #f3f2f1;
+    color: var(--text-secondary);
+}
+
+.action-chip.secondary:hover {
+    background-color: #edebe9;
+    color: var(--text-primary);
+}
+
+/* Chat Input Wrapper */
+.chat-input-wrapper {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 12px 16px;
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+}
+
+.chat-input-wrapper textarea {
+    flex: 1;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 8px 12px;
+    font-size: 12px;
+    resize: none;
+    max-height: 80px;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.chat-input-wrapper textarea:focus {
+    border-color: var(--excel-green);
+}
+
+.send-btn {
+    background-color: var(--excel-green);
+    color: white;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease;
+}
+
+.send-btn:hover {
+    background-color: var(--excel-green-hover);
+}
+
+/* TAB: FORMULA GENERATOR CSS */
+.formula-container, .settings-container {
+    padding: 16px;
+    background-color: var(--bg-card);
+    min-height: 100%;
+}
+
+.input-group {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.input-group textarea, .input-group input {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 8px 12px;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.15s ease;
+    width: 100%;
+}
+
+.input-group textarea:focus, .input-group input:focus {
+    border-color: var(--excel-green);
+}
+
+.input-hint {
+    font-size: 10px;
+    color: var(--text-secondary);
+}
+
+/* Password Wrapper */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    padding-right: 36px;
+}
+
+.password-wrapper .icon-btn {
+    position: absolute;
+    right: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+/* Buttons */
+.primary-btn {
+    background-color: var(--excel-green);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background-color 0.15s ease;
+    width: 100%;
+}
+
+.primary-btn:hover {
+    background-color: var(--excel-green-hover);
+}
+
+.secondary-btn {
+    background-color: #f3f2f1;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.secondary-btn:hover {
+    background-color: #edebe9;
+}
+
+.success-btn {
+    background-color: #107C41;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background-color 0.15s ease;
+    width: 100%;
+}
+
+.success-btn:hover {
+    background-color: #0b582e;
+}
+
+/* Formula Result Card */
+.formula-result-card {
+    margin-top: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    background-color: #faf9f8;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    animation: fadeIn 0.3s ease;
+}
+
+.formula-result-card.hidden {
+    display: none;
+}
+
+.card-header {
+    background-color: #f3f2f1;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary);
+    padding: 4px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn:hover {
+    background-color: #edebe9;
+    color: var(--text-primary);
+}
+
+.formula-code {
+    padding: 14px;
+    background-color: #ffffff;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 14px;
+    color: #107C41;
+    font-weight: bold;
+    border-bottom: 1px solid var(--border-color);
+    text-align: center;
+    user-select: all;
+    word-break: break-all;
+}
+
+.formula-explanation {
+    padding: 12px 14px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-actions {
+    padding: 10px 14px;
+    background-color: #ffffff;
+}
+
+/* Settings actions & status */
+.settings-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.settings-actions button {
+    flex: 1;
+}
+
+.status-msg {
+    margin-top: 14px;
+    padding: 8px 12px;
+    border-radius: var(--border-radius);
+    font-size: 11px;
+    text-align: center;
+    animation: fadeIn 0.2s ease;
+}
+
+.status-msg.success {
+    background-color: #dff6dd;
+    color: #107c41;
+    border: 1px solid #b1dfb1;
+}
+
+.status-msg.error {
+    background-color: #fde7e9;
+    color: #a80000;
+    border: 1px solid #fbc2c4;
+}
+
+.status-msg.hidden {
+    display: none;
+}
+
+/* Scrollbar styling for smooth experience */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c8c6c4;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a19f9d;
+}
+
+/* ==========================================
+   MARKDOWN TABLE RENDERING & ACTION BUTTONS
+   ========================================== */
+.table-container {
+    margin: 10px 0;
+    width: 100%;
+    overflow-x: auto;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 6px;
+    box-shadow: var(--shadow-sm);
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.table-container th {
+    background-color: var(--excel-green-light);
+    color: var(--excel-green);
+    font-weight: 600;
+    padding: 6px 8px;
+    border: 1px solid var(--border-color);
+}
+
+.table-container td {
+    padding: 6px 8px;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.table-container tr:nth-child(even) td {
+    background-color: #fcfcfc;
+}
+
+.code-block-container {
+    margin: 10px 0;
+    background-color: #201f1e;
+    border-radius: var(--border-radius);
+    padding: 6px;
+    border: 1px solid #323130;
+}
+
+.code-block-container pre {
+    margin: 0;
+    padding: 8px;
+    overflow-x: auto;
+    color: #f3f2f1;
+    font-size: 11px;
+    font-family: 'Consolas', 'Courier New', monospace;
+}
+
+.chat-insert-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--excel-green);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    width: 100%;
+    justify-content: center;
+    margin-top: 6px;
+}
+
+.chat-insert-btn:hover {
+    background-color: var(--excel-green-hover);
+}
+
+.chat-insert-btn:active {
+    transform: scale(0.98);
+}
+
+.chat-insert-btn svg {
+    flex-shrink: 0;
+}
+
+/* Enhancing chat typography and list item spacing */
+.message h1, .message h2, .message h3, .message h4 {
+    margin: 12px 0 6px 0;
+    color: var(--excel-green);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.message p {
+    margin-bottom: 8px;
+    line-height: 1.45;
+}
+
+.message li {
+    margin-left: 16px;
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.message br {
+    display: block;
+    content: "";
+    margin-top: 4px;
+}
+
